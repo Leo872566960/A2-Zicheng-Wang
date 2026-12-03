@@ -67,6 +67,19 @@ public class AssignmentTwo {
         // ============ Part 3: The waiting line ============
         // TODO: add several visitors to an attraction's line, display the line,
         //       remove the next visitor to be served, display the line again
+        System.out.println("\n===== Part 3: The waiting line =====");
+
+        // Add several visitors to the ride's waiting line
+        rollerCoaster.addToLine(visitors.get(0)); // Amy
+        rollerCoaster.addToLine(visitors.get(1)); // Tom
+        rollerCoaster.addToLine(visitors.get(3)); // Sam
+
+        rollerCoaster.displayLine();
+
+        // Serve the next visitor in line
+        rollerCoaster.serveNext();
+
+        rollerCoaster.displayLine();
 
         // ============ Part 4: The visit history ============
         // TODO: record several visitors in history, check whether a visitor appears,
