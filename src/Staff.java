@@ -28,6 +28,16 @@ public class Staff {
         return position;
     }
 
+    // Inspect an Inspectable item: close it, record the result, then reopen it
+    public void performInspection(Inspectable item, String result) {
+        System.out.println("\n" + name + " starts inspecting " + item);
+        item.closeForInspection();
+        System.out.println("Closed during inspection? " + item.isClosed());
+        item.recordInspectionResult(result);
+        item.reopen();
+        System.out.println("Inspection result: " + item.getInspectionResult());
+    }
+
     @Override
     public String toString() {
         return "Staff [ID=" + id + ", name=" + name + ", age=" + age + ", position=" + position + "]";
