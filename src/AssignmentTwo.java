@@ -24,7 +24,7 @@ public class AssignmentTwo {
         visitors.add(new Visitor("2001", "Tom", 10, "Child"));
         visitors.add(new Visitor("2002", "Lily", 28, "Adult"));
         visitors.add(new Visitor("2003", "Sam", 65, "Senior"));
-        visitors.add(new Visitor("2004", "Amy", 5));
+        visitors.add(new Visitor("2004", "Amy", 5)); // 3-arg constructor, ticket type defaults to "Adult"
 
         System.out.println("\nVisitors before sorting:");
         for (Visitor v : visitors) {
@@ -132,11 +132,12 @@ public class AssignmentTwo {
 
         // --- Ride: refuses while closed for inspection ---
         coaster.addToLine(new Visitor("2104", "Nina", 26, "Adult"));
+        coaster.closeForInspection(); // take the ride out of service
+        coaster.runCycle(); // refused: closed for inspection
+        coaster.reopen(); // back in service
+
+        // --- Alice runs a full inspection (reuses the Part 2 behaviour) ---
         alice.performInspection(coaster, "Passed: brakes checked");
-        // Closed only during the inspection, so demonstrate the refusal inside it
-        coaster.closeForInspection();
-        coaster.runCycle();
-        coaster.reopen();
 
         // --- Show: runs even with an empty house ---
         Show eveningShow = new Show("4101", "Evening Show", 20);
