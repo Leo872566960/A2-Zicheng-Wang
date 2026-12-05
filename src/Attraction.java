@@ -134,10 +134,12 @@ public abstract class Attraction {
     protected abstract String getBlockReason();
 
     // Run one cycle: serve up to batchSize visitors, record them, count the cycle
-    public void runCycle() {
+    // Synchronized so two threads can never serve the same line at once;
+    // returns how many visitors were served so callers can add to a park-wide total
+    public synchronized int runCycle() {
         if (!canRun()) {
             System.out.println(name + " refused to run: " + getBlockReason());
-            return;
+            return 0;
         }
         List<Visitor> served = new ArrayList<>();
         for (int i = 0; i < batchSize && !waitingLine.isEmpty(); i++) {
@@ -151,6 +153,7 @@ public abstract class Attraction {
         for (Visitor v : served) {
             System.out.println("  - " + v.getName());
         }
+        return served.size();
     }
 
     // How many cycles this attraction has run today

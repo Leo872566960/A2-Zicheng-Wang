@@ -217,5 +217,41 @@ public class AssignmentTwo {
         // ============ Part 8: Running the park concurrently ============
         // TODO: run several attractions concurrently, wait until all finish,
         //       report the final park-wide total of visitors served
+        System.out.println("\n===== Part 8: Running the park concurrently =====");
+
+        Park busyPark = new Park();
+
+        Staff carol = new Staff("1003", "Carol", 29, "Ride Operator");
+        Staff dave = new Staff("1004", "Dave", 37, "Show Performer");
+
+        Ride thunder = new Ride("6001", "Thunder Ride", 2);
+        Ride splash = new Ride("6002", "Splash Ride", 2);
+        Show circus = new Show("6003", "Circus Show", 3);
+
+        thunder.assignOperator(carol);
+        splash.assignOperator(carol);
+        circus.assignOperator(dave);
+
+        busyPark.registerAttraction(thunder);
+        busyPark.registerAttraction(splash);
+        busyPark.registerAttraction(circus);
+
+        // Give every attraction a line of ten visitors (quietly, to keep the log readable)
+        String[] names = { "Ann", "Ben", "Cal", "Dan", "Eve",
+                "Fay", "Gus", "Hal", "Ivy", "Jon" };
+        int nextId = 7000;
+        for (Attraction a : busyPark.getAllAttractions()) {
+            for (String n : names) {
+                a.addToLineQuiet(new Visitor(String.valueOf(nextId++), n, 20, "Adult"));
+            }
+        }
+
+        ParkOperations operations = new ParkOperations();
+        operations.runParkConcurrently(busyPark, 2);
+
+        busyPark.reportSeatsServed();
+        System.out.println("Park-wide total served in this concurrent run: "
+                + operations.getTotalServed());
+
     }
 }
