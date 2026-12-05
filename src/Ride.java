@@ -9,7 +9,7 @@ public class Ride extends Attraction implements Inspectable {
         this.inspectionResult = "Not inspected yet";
     }
 
-        // Ride runs only when it has an operator, someone is waiting, and it is not closed
+    // Ride runs only when it has an operator, someone is waiting, and it is not closed
     @Override
     public boolean canRun() {
         return getOperator() != null && !closed && hasWaitingVisitors();

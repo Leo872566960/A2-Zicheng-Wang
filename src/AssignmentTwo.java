@@ -84,7 +84,7 @@ public class AssignmentTwo {
         // ============ Part 4: The visit history ============
         // TODO: record several visitors in history, check whether a visitor appears,
         //       report the count, display history ordered by age and by name+attribute
-                System.out.println("\n===== Part 4: The visit history =====");
+        System.out.println("\n===== Part 4: The visit history =====");
 
         // Record some visitors in the history (Tom is served twice)
         rollerCoaster.recordVisit(visitors.get(1)); // Tom
@@ -109,7 +109,7 @@ public class AssignmentTwo {
         //       show line / history / cycle count before and after;
         //       include a ride refusing to run (empty queue or closed for inspection)
         //       and a show going ahead to an empty house
-                System.out.println("\n===== Part 5: Operating an attraction =====");
+        System.out.println("\n===== Part 5: Operating an attraction =====");
 
         // --- Ride: successful cycle ---
         Ride coaster = new Ride("3101", "Dragon Coaster", 2);
@@ -130,7 +130,7 @@ public class AssignmentTwo {
         // --- Ride: refuses while closed for inspection ---
         coaster.addToLine(new Visitor("2104", "Nina", 26, "Adult"));
         alice.performInspection(coaster, "Passed: brakes checked");
-        // closed only during inspection, so demonstrate refusal inside the inspection:
+        // Closed only during the inspection, so demonstrate the refusal inside it
         coaster.closeForInspection();
         coaster.runCycle();
         coaster.reopen();
@@ -142,10 +142,28 @@ public class AssignmentTwo {
         eveningShow.displayHistory();
         eveningShow.getCycleCount();
 
-
         // ============ Part 6: Managing the park ============
         // TODO: register several attractions, look one up by identifier,
         //       report each attraction's seat count and the number of distinct visitors
+        System.out.println("\n===== Part 6: Managing the park =====");
+
+        Park park = new Park();
+        park.registerAttraction(rollerCoaster);
+        park.registerAttraction(coaster);
+        park.registerAttraction(eveningShow);
+
+        // Direct lookup by ID (one is present, one is not)
+        park.findById("3101");
+        park.findById("9999");
+
+        park.reportSeatsServed();
+        park.getDistinctVisitorCount();
+
+        // Tom visits a second attraction: seats go up, distinct visitors stay the same
+        eveningShow.addToLine(visitors.get(1)); // Tom
+        eveningShow.runCycle();
+        park.reportSeatsServed();
+        park.getDistinctVisitorCount();
 
         // ============ Part 7: Backing up and restoring the park ============
         // TODO: build a park with attractions (waiting and served visitors), save to file,

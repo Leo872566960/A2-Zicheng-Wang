@@ -15,7 +15,6 @@ public abstract class Attraction {
     private List<Visitor> visitHistory = new ArrayList<>();
     private int cycleCount = 0;
 
-
     public Attraction(String id, String name, int batchSize) {
         this.id = id;
         this.name = name;
@@ -38,7 +37,7 @@ public abstract class Attraction {
 
     // Rule for whether a cycle may run; implemented differently by each subclass
     public abstract boolean canRun();
-    
+
     // Add a visitor to the waiting line
     public void addToLine(Visitor visitor) {
         waitingLine.offer(visitor);
@@ -126,7 +125,7 @@ public abstract class Attraction {
         }
     }
 
-        // Whether there is at least one visitor waiting
+    // Whether there is at least one visitor waiting
     protected boolean hasWaitingVisitors() {
         return !waitingLine.isEmpty();
     }
@@ -160,7 +159,17 @@ public abstract class Attraction {
         return cycleCount;
     }
 
+    // Total number of seats served (same visitor served twice counts twice)
+    public int getSeatsServed() {
+        return visitHistory.size();
+    }
 
+    // A copy of the visit history
+    public List<Visitor> getVisitHistory() {
+        return new ArrayList<>(visitHistory);
+    }
+
+    // Plain accessors for the basic attributes
     public String getId() {
         return id;
     }
