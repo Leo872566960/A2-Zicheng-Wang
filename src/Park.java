@@ -45,6 +45,11 @@ public class Park {
         return distinct.size();
     }
 
+    // Look up without printing (used while restoring from a backup file)
+    public Attraction findByIdQuiet(String id) {
+        return attractions.get(id);
+    }
+
     // All registered attractions
     public List<Attraction> getAllAttractions() {
         return new ArrayList<>(attractions.values());

@@ -169,6 +169,33 @@ public abstract class Attraction {
         return new ArrayList<>(visitHistory);
     }
 
+    // Snapshot of the waiting line, in queue order
+    public List<Visitor> getWaitingLine() {
+        return new ArrayList<>(waitingLine);
+    }
+
+    // Clear both the waiting line and the visit history
+    public void clearState() {
+        waitingLine.clear();
+        visitHistory.clear();
+        cycleCount = 0;
+    }
+
+     // Restore a served visitor without logging (used when loading a backup)
+    public void recordVisitQuiet(Visitor visitor) {
+        visitHistory.add(visitor);
+    }
+
+    // Restore a waiting visitor without logging (used when loading a backup)
+    public void addToLineQuiet(Visitor visitor) {
+        waitingLine.offer(visitor);
+    }
+
+    // Restore an operator without logging (used when loading a backup)
+    public void assignOperatorQuiet(Staff staff) {
+        this.operator = staff;
+    }
+
     // Plain accessors for the basic attributes
     public String getId() {
         return id;

@@ -1,6 +1,9 @@
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.io.FileWriter;
+import java.io.IOException;
+import java.io.PrintWriter;
 
 public class AssignmentTwo {
 
@@ -169,6 +172,46 @@ public class AssignmentTwo {
         // TODO: build a park with attractions (waiting and served visitors), save to file,
         //       load into a fresh park and verify everything matches;
         //       test missing or corrupted file
+                // ============ Part 7: Backing up and restoring the park ============
+        System.out.println("\n===== Part 7: Backing up and restoring the park =====");
+
+        ParkFileManager fileManager = new ParkFileManager();
+        String attractionFile = "attractions.txt";
+        String visitFile = "visits.txt";
+
+        // Add one more waiting visitor so the queue is non-empty when saving
+        coaster.addToLine(new Visitor("2105", "Paul", 45, "Adult"));
+
+        System.out.println("\n--- Saving the park ---");
+        fileManager.savePark(park, attractionFile, visitFile);
+
+        System.out.println("\n--- Restoring into a fresh park ---");
+        Park restored = fileManager.loadPark(attractionFile, visitFile);
+        System.out.println("\nRestored park state:");
+        restored.reportSeatsServed();
+        restored.getDistinctVisitorCount();
+        for (Attraction a : restored.getAllAttractions()) {
+            a.displayHistory();
+            a.displayLine();
+        }
+
+        // The restored ride kept its operator, so it can still run a cycle
+        System.out.println("\n--- Verify the restored ride still works ---");
+        Attraction restoredCoaster = restored.findByIdQuiet("3101");
+        restoredCoaster.runCycle();
+
+        System.out.println("\n--- Test: missing file ---");
+        fileManager.loadPark("no_such_file.txt", visitFile);
+
+        System.out.println("\n--- Test: corrupted file ---");
+        try (PrintWriter bad = new PrintWriter(new FileWriter("broken.txt"))) {
+            bad.println("Ride,3201,Broken Ride,three,none,none,0,none");
+            bad.println("Toilet,3203,Tiny Toilet,1,none,none,0,none");
+            bad.println("Ride,3202,Good Ride,5,1001,Alice,34,Ride Operator");
+        } catch (IOException e) {
+            System.out.println("Setup failed: " + e.getMessage());
+        }
+        fileManager.loadPark("broken.txt", "no_such_file.txt");
 
         // ============ Part 8: Running the park concurrently ============
         // TODO: run several attractions concurrently, wait until all finish,

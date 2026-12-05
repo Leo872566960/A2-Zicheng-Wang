@@ -27,3 +27,8 @@ bin/
 
 ### Mac OS ###
 .DS_Store
+### Generated at runtime ###
+src/attractions.txt
+src/visits.txt
+src/broken.txt
+*.class
