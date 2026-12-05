@@ -1,4 +1,8 @@
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
 import java.util.LinkedList;
+import java.util.List;
 import java.util.Queue;
 
 public abstract class Attraction {
@@ -8,6 +12,7 @@ public abstract class Attraction {
     private Staff operator;
     private int batchSize;
     private Queue<Visitor> waitingLine = new LinkedList<>();
+    private List<Visitor> visitHistory = new ArrayList<>();
 
 
     public Attraction(String id, String name, int batchSize) {
@@ -61,6 +66,62 @@ public abstract class Attraction {
         for (Visitor v : waitingLine) {
             System.out.println("  " + position + ". " + v);
             position++;
+        }
+    }
+    
+    // Record a visitor in the visit history
+    public void recordVisit(Visitor visitor) {
+        visitHistory.add(visitor);
+        System.out.println(visitor.getName() + " recorded in the visit history of " + name);
+    }
+
+    // Check whether a visitor already appears in the history
+    public boolean hasVisited(Visitor visitor) {
+        boolean found = visitHistory.contains(visitor);
+        System.out.println(visitor.getName() + (found ? " IS" : " is NOT")
+                + " in the visit history of " + name);
+        return found;
+    }
+
+    // Report how many visits have been recorded
+    public int getHistoryCount() {
+        System.out.println(name + " has recorded " + visitHistory.size() + " visit(s)");
+        return visitHistory.size();
+    }
+
+    // Display the history in the order visitors were served
+    public void displayHistory() {
+        System.out.println("Visit history of " + name + " (service order):");
+        printVisitors(visitHistory);
+    }
+
+    // Display the history ordered by visitor age (uses Visitor.compareTo)
+    public void displayHistoryByAge() {
+        List<Visitor> sorted = new ArrayList<>(visitHistory);
+        Collections.sort(sorted);
+        System.out.println("Visit history of " + name + " (ordered by age):");
+        printVisitors(sorted);
+    }
+
+    // Display the history ordered by name, then by ticket type
+    public void displayHistoryByNameAndTicket() {
+        List<Visitor> sorted = new ArrayList<>(visitHistory);
+        sorted.sort(Comparator.comparing(Visitor::getName)
+                .thenComparing(Visitor::getTicketType));
+        System.out.println("Visit history of " + name + " (ordered by name, then ticket type):");
+        printVisitors(sorted);
+    }
+
+    // Helper: print a collection of visitors, one per line
+    private void printVisitors(List<Visitor> list) {
+        if (list.isEmpty()) {
+            System.out.println("  (none)");
+            return;
+        }
+        int index = 1;
+        for (Visitor v : list) {
+            System.out.println("  " + index + ". " + v);
+            index++;
         }
     }
 

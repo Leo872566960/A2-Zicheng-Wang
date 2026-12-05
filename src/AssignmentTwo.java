@@ -84,6 +84,25 @@ public class AssignmentTwo {
         // ============ Part 4: The visit history ============
         // TODO: record several visitors in history, check whether a visitor appears,
         //       report the count, display history ordered by age and by name+attribute
+                System.out.println("\n===== Part 4: The visit history =====");
+
+        // Record some visitors in the history (Tom is served twice)
+        rollerCoaster.recordVisit(visitors.get(1)); // Tom
+        rollerCoaster.recordVisit(visitors.get(2)); // Lily
+        rollerCoaster.recordVisit(visitors.get(3)); // Sam
+        rollerCoaster.recordVisit(visitors.get(1)); // Tom again
+
+        // Check whether a visitor appears
+        rollerCoaster.hasVisited(visitors.get(2)); // Lily -> true
+        rollerCoaster.hasVisited(new Visitor("9999", "Zoe", 30)); // not present -> false
+
+        // Report the count
+        rollerCoaster.getHistoryCount();
+
+        // Display in both orders
+        rollerCoaster.displayHistory();
+        rollerCoaster.displayHistoryByAge();
+        rollerCoaster.displayHistoryByNameAndTicket();
 
         // ============ Part 5: Operating an attraction ============
         // TODO: set up rides and shows, assign operators and waiting visitors, run cycles,
