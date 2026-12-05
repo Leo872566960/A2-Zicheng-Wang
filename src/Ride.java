@@ -9,10 +9,24 @@ public class Ride extends Attraction implements Inspectable {
         this.inspectionResult = "Not inspected yet";
     }
 
-    // Ride runs only when it has an operator and is not closed for inspection
+        // Ride runs only when it has an operator, someone is waiting, and it is not closed
     @Override
     public boolean canRun() {
-        return getOperator() != null && !closed;
+        return getOperator() != null && !closed && hasWaitingVisitors();
+    }
+
+    @Override
+    protected String getBlockReason() {
+        if (getOperator() == null) {
+            return "no operator assigned";
+        }
+        if (closed) {
+            return "closed for inspection";
+        }
+        if (!hasWaitingVisitors()) {
+            return "no visitors waiting";
+        }
+        return null;
     }
 
     // --- Inspectable contract ---

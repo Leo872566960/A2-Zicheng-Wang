@@ -13,6 +13,7 @@ public abstract class Attraction {
     private int batchSize;
     private Queue<Visitor> waitingLine = new LinkedList<>();
     private List<Visitor> visitHistory = new ArrayList<>();
+    private int cycleCount = 0;
 
 
     public Attraction(String id, String name, int batchSize) {
@@ -68,7 +69,7 @@ public abstract class Attraction {
             position++;
         }
     }
-    
+
     // Record a visitor in the visit history
     public void recordVisit(Visitor visitor) {
         visitHistory.add(visitor);
@@ -123,6 +124,40 @@ public abstract class Attraction {
             System.out.println("  " + index + ". " + v);
             index++;
         }
+    }
+
+        // Whether there is at least one visitor waiting
+    protected boolean hasWaitingVisitors() {
+        return !waitingLine.isEmpty();
+    }
+
+    // Reason why a cycle cannot run; null when it can run
+    protected abstract String getBlockReason();
+
+    // Run one cycle: serve up to batchSize visitors, record them, count the cycle
+    public void runCycle() {
+        if (!canRun()) {
+            System.out.println(name + " refused to run: " + getBlockReason());
+            return;
+        }
+        List<Visitor> served = new ArrayList<>();
+        for (int i = 0; i < batchSize && !waitingLine.isEmpty(); i++) {
+            Visitor v = waitingLine.poll();
+            served.add(v);
+            visitHistory.add(v);
+        }
+        cycleCount++;
+        System.out.println(name + " completed cycle #" + cycleCount
+                + ", serving " + served.size() + " visitor(s)");
+        for (Visitor v : served) {
+            System.out.println("  - " + v.getName());
+        }
+    }
+
+    // How many cycles this attraction has run today
+    public int getCycleCount() {
+        System.out.println(name + " has run " + cycleCount + " cycle(s)");
+        return cycleCount;
     }
 
 

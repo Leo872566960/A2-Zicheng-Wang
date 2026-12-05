@@ -9,4 +9,9 @@ public class Show extends Attraction {
     public boolean canRun() {
         return getOperator() != null;
     }
+
+    @Override
+    protected String getBlockReason() {
+        return getOperator() == null ? "no operator assigned" : null;
+    }
 }

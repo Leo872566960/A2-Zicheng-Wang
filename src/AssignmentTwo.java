@@ -109,6 +109,39 @@ public class AssignmentTwo {
         //       show line / history / cycle count before and after;
         //       include a ride refusing to run (empty queue or closed for inspection)
         //       and a show going ahead to an empty house
+                System.out.println("\n===== Part 5: Operating an attraction =====");
+
+        // --- Ride: successful cycle ---
+        Ride coaster = new Ride("3101", "Dragon Coaster", 2);
+        coaster.assignOperator(alice);
+        coaster.addToLine(new Visitor("2101", "Ken", 22, "Adult"));
+        coaster.addToLine(new Visitor("2102", "Mia", 19, "Adult"));
+        coaster.addToLine(new Visitor("2103", "Leo", 31, "Adult"));
+        coaster.displayLine();
+        coaster.runCycle();
+        coaster.displayLine();
+        coaster.displayHistory();
+        coaster.getCycleCount();
+
+        // --- Ride: refuses when queue is empty ---
+        coaster.runCycle(); // serves the last waiting visitor (Leo)
+        coaster.runCycle(); // the line is now empty, so the ride refuses to run
+
+        // --- Ride: refuses while closed for inspection ---
+        coaster.addToLine(new Visitor("2104", "Nina", 26, "Adult"));
+        alice.performInspection(coaster, "Passed: brakes checked");
+        // closed only during inspection, so demonstrate refusal inside the inspection:
+        coaster.closeForInspection();
+        coaster.runCycle();
+        coaster.reopen();
+
+        // --- Show: runs even with an empty house ---
+        Show eveningShow = new Show("4101", "Evening Show", 20);
+        eveningShow.assignOperator(bob);
+        eveningShow.runCycle();
+        eveningShow.displayHistory();
+        eveningShow.getCycleCount();
+
 
         // ============ Part 6: Managing the park ============
         // TODO: register several attractions, look one up by identifier,
